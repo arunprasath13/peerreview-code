@@ -14,7 +14,7 @@ export default function SubmissionDetail() {
   const [submission, setSubmission] = useState<Submission | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
   const [versions, setVersions] = useState<SubmissionVersion[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(id));
   const [selectedLine, setSelectedLine] = useState<number | null>(null);
   const [draftCode, setDraftCode] = useState("");
   const [savingEdit, setSavingEdit] = useState(false);
@@ -24,7 +24,6 @@ export default function SubmissionDetail() {
 
   useEffect(() => {
     if (!id) {
-      setLoading(false);
       return;
     }
 

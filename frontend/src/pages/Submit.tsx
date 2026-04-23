@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from "react";
+import { useMemo, useState, type CSSProperties, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import MonacoPane from "../components/MonacoPane";
@@ -87,15 +87,12 @@ export default function Submit() {
     return user.name || user.email;
   }, [user]);
 
-  useEffect(() => {
-    const nextCode = drafts[language] ?? DEFAULT_TEMPLATES[language];
-    setCode(nextCode);
-    setOutput(buildOutput(language, nextCode));
-  }, [language]);
-
   const handleLanguageChange = (nextLanguage: EditorLanguage) => {
     setDrafts((prev) => ({ ...prev, [language]: code }));
+    const nextCode = drafts[nextLanguage] ?? DEFAULT_TEMPLATES[nextLanguage];
     setLanguage(nextLanguage);
+    setCode(nextCode);
+    setOutput(buildOutput(nextLanguage, nextCode));
   };
 
   const handleCodeChange = (value: string) => {
@@ -343,9 +340,7 @@ function buildOutput(language: EditorLanguage, code: string) {
 
 function extractMatches(source: string, pattern: RegExp) {
   const results: string[] = [];
-  let match: RegExpExecArray | null = null;
-
-  while ((match = pattern.exec(source)) !== null) {
+  for (const match of source.matchAll(pattern)) {
     results.push(match[1]?.trim() ?? "");
   }
 

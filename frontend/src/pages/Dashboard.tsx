@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -13,13 +13,7 @@ function Dashboard() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (user) {
-      void fetchData();
-    }
-  }, [user]);
-
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
       const url = user?.role === "reviewer" ? "/submissions" : "/submissions/my";
       const res = await api.get<Submission[]>(url);
@@ -37,7 +31,13 @@ function Dashboard() {
     } catch (err) {
       setError(getApiErrorMessage(err, "Unable to update status"));
     }
-  };
+  }, [user?.role]);
+
+  useEffect(() => {
+    if (user) {
+      void fetchData();
+    }
+  }, [fetchData, user]);
 
   if (!user) return <p style={styles.message}>Please login</p>;
 

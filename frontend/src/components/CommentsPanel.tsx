@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import type { Comment } from "../types";
 
 interface CommentsPanelProps {
@@ -15,13 +15,9 @@ export default function CommentsPanel({
   canAddComment = true
 }: CommentsPanelProps) {
   const [body, setBody] = useState("");
-  const [lineNumber, setLineNumber] = useState<number | "">(selectedLine ?? "");
+  const [lineNumber, setLineNumber] = useState<number | "">("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    setLineNumber(selectedLine ?? "");
-  }, [selectedLine]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -62,7 +58,7 @@ export default function CommentsPanel({
               <input
                 type="number"
                 min={1}
-                value={lineNumber}
+                value={lineNumber === "" ? selectedLine ?? "" : lineNumber}
                 onChange={(e) =>
                   setLineNumber(e.target.value === "" ? "" : Number(e.target.value))
                 }

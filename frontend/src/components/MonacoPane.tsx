@@ -73,10 +73,15 @@ export default function MonacoPane({
   const modelRef = useRef<monaco.editor.ITextModel | null>(null);
   const changeRef = useRef<monaco.IDisposable | null>(null);
   const onChangeRef = useRef(onChange);
+  const propsRef = useRef({ language, readOnly, value });
 
   useEffect(() => {
     onChangeRef.current = onChange;
   }, [onChange]);
+
+  useEffect(() => {
+    propsRef.current = { language, readOnly, value };
+  }, [language, readOnly, value]);
 
   useEffect(() => {
     if (usePlainFallback) {
@@ -87,10 +92,14 @@ export default function MonacoPane({
       return;
     }
 
+    let fallbackTimer: number | undefined;
+
     try {
       ensureTheme(monaco);
 
-      const model = monaco.editor.createModel(value, language);
+      const { language: initialLanguage, readOnly: initialReadOnly, value: initialValue } =
+        propsRef.current;
+      const model = monaco.editor.createModel(initialValue, initialLanguage);
 
       modelRef.current = model;
       editorRef.current = monaco.editor.create(containerRef.current, {
@@ -106,7 +115,7 @@ export default function MonacoPane({
           bottom: 18,
           top: 18
         },
-        readOnly,
+        readOnly: initialReadOnly,
         roundedSelection: false,
         scrollBeyondLastLine: false,
         smoothScrolling: true,
@@ -115,7 +124,7 @@ export default function MonacoPane({
         wordWrap: "on"
       });
 
-      if (!readOnly) {
+      if (!initialReadOnly) {
         changeRef.current = editorRef.current.onDidChangeModelContent(() => {
           onChangeRef.current?.(editorRef.current?.getValue() ?? "");
         });
@@ -123,11 +132,16 @@ export default function MonacoPane({
         editorRef.current.focus();
       }
     } catch {
-      setUsePlainFallback(true);
-      return;
+      fallbackTimer = window.setTimeout(() => {
+        setUsePlainFallback(true);
+      }, 0);
     }
 
     return () => {
+      if (fallbackTimer !== undefined) {
+        window.clearTimeout(fallbackTimer);
+      }
+
       changeRef.current?.dispose();
       editorRef.current?.dispose();
       modelRef.current?.dispose();
