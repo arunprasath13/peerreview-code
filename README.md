@@ -98,6 +98,20 @@ GitHub Actions runs:
 - frontend build
 - frontend lint
 
+## Pre-commit Checks
+
+Enable the versioned git hook directory once:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The pre-commit hook runs:
+
+- frontend lint
+- frontend build
+- backend build
+
 ## Notes
 
 - Do not commit real secrets in `.env` files.
