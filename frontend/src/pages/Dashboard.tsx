@@ -22,7 +22,7 @@ function Dashboard() {
     } catch (err) {
       setError(getApiErrorMessage(err, "Unable to load submissions"));
     }
-  };
+  }, [user?.role]);
 
   const updateStatus = async (id: string, status: Exclude<SubmissionStatus, "pending">) => {
     try {
@@ -31,7 +31,7 @@ function Dashboard() {
     } catch (err) {
       setError(getApiErrorMessage(err, "Unable to update status"));
     }
-  }, [user?.role]);
+  };
 
   useEffect(() => {
     if (user) {
