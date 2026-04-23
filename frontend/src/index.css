@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
-  --bg: #f4f6f8;
-  --surface: rgba(255, 255, 255, 0.86);
+  --bg: #f3f7fb;
+  --surface: rgba(255, 255, 255, 0.82);
   --surface-strong: #ffffff;
   --surface-muted: #f8fafc;
   --border: #e2e8f0;
@@ -25,9 +25,9 @@
   --radius-md: 16px;
   --radius-lg: 24px;
   --page-padding: clamp(1rem, 2vw, 1.75rem);
-  --content-width: 1160px;
+  --content-width: 1240px;
   --mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --sans: Inter, "Segoe UI Variable", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
   font-family: var(--sans);
   line-height: 1.5;
@@ -56,10 +56,40 @@ body,
 body {
   margin: 0;
   min-height: 100vh;
+  position: relative;
   background:
-    radial-gradient(circle at top left, rgba(15, 118, 110, 0.1), transparent 28%),
-    radial-gradient(circle at top right, rgba(59, 130, 246, 0.08), transparent 24%),
-    linear-gradient(180deg, #f8fbff 0%, #eef3f8 100%);
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.12), transparent 30%),
+    radial-gradient(circle at top right, rgba(37, 99, 235, 0.1), transparent 26%),
+    linear-gradient(180deg, #fafcff 0%, #eef4f9 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  top: -8rem;
+  right: -8rem;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(15, 118, 110, 0.14), transparent 68%);
+  filter: blur(8px);
+}
+
+body::after {
+  left: -7rem;
+  bottom: -7rem;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.1), transparent 68%);
+  filter: blur(10px);
 }
 
 body,
@@ -94,6 +124,7 @@ button {
 
 button:hover {
   transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
 button:disabled {
@@ -114,6 +145,18 @@ textarea {
   padding: 0.85rem 1rem;
   background: rgba(255, 255, 255, 0.9);
   box-shadow: var(--shadow-sm);
+}
+
+button,
+input,
+textarea,
+select {
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
 }
 
 textarea {
